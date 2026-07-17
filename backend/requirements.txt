@@ -1,0 +1,26 @@
+# SDIFR - Backend
+# Génère avec : pip freeze (piste d'amélioration §4 : "requirements.txt
+# manquant - le README y fait référence mais le fichier n'existe pas").
+# Installation : pip install -r requirements.txt
+
+# --- API web ---
+fastapi==0.139.2
+uvicorn[standard]==0.51.0
+python-multipart==0.0.32
+pydantic==2.13.4
+
+# --- Connecteur PAN-OS / threat intel ---
+requests==2.33.1
+
+# --- Machine learning (F3b) ---
+pandas==3.0.2
+scikit-learn==1.8.0
+joblib==1.5.3
+
+# --- Configuration ---
+python-dotenv==1.2.2
+
+# --- Tests ---
+pytest==9.1.1
+responses==0.26.2
+httpx==0.28.1

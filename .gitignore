@@ -1,0 +1,14 @@
+backend/.env
+backend/__pycache__/
+backend/**/__pycache__/
+backend/.pytest_cache/
+backend/snapshots/*.json
+backend/snapshots/*.log
+backend/snapshots/historique_references/
+backend/logs/
+backend/threat_intel/malicious_ips_cache.txt
+
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local

@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8765:8765"
+    environment:
+      - SDIFR_DEMO_MODE=${SDIFR_DEMO_MODE:-true}
+      - SDIFR_API_KEY=${SDIFR_API_KEY:-}
+      - SDIFR_FRONTEND_ORIGINS=http://localhost:5173,http://localhost:4173
+      - SDIFR_CHECK_INTERVAL=${SDIFR_CHECK_INTERVAL:-30}
+    volumes:
+      - ./backend/snapshots:/app/snapshots
+      - ./backend/logs:/app/logs
+      - ./backend/models:/app/models
+      - ./backend/threat_intel:/app/threat_intel
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8765
+    ports:
+      - "4173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

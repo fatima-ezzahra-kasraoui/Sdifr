@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+snapshots/*.json
+snapshots/*.log
+snapshots/historique_references/
+logs/
+threat_intel/malicious_ips_cache.txt
+.venv/
+venv/
